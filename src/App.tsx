@@ -1,35 +1,77 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useEffect} from "react";
+// import reactLogo from './assets/react.svg'
+// import viteLogo from '/vite.svg'
 import './App.css'
+import Blog from './Components/Blog.tsx';
+import Banner from './Components/Banner.tsx';
+import BlogList from './Components/BlogList.jsx';
+import BlogDetails from "./Components/BlogDetails";
+import ca_monk from "../assets/ca_monk.png"
+
+
+const logo = "../assets/ca_monk.png";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedBlogId, setSelectedBlogId] = useState("1"); // default first blog
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div>
+      <nav className="navbar navbar-expand-lg navbar-light bg-light">
+  <a className="navbar-brand">CA Monk</a>
+  <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span className="navbar-toggler-icon"></span>
+  </button>
+  <div className="collapse navbar-collapse" id="navbarNav">
+    <ul className="navbar-nav">
+      <li className="nav-item active nav-link">
+        Home
+      </li>
+      <li className="nav-item nav-link">
+        Blogs
+      </li>
+      <li className="nav-item nav-link">
+        About us
+      </li>
+      
+    </ul>
+  </div>
+</nav>
+
+<div style={{margin:"40px", marginBottom:"80px",marginTop:"70px"}}>
+  <h2 >CA Monk Blog</h2>
+  <p style={{padding:"20px"}}>Stay updated with the latest trends in finance, accounting, and career growth </p>
+</div>
+
+    <div style={{ display: "flex", height: "100vh" }}>
+           
+      {/* LEFT SIDE - BLOG LIST */}
+      <div
+        style={{
+          width: "30%",
+          borderRight: "1px solid #ddd",
+          overflowY: "auto",
+          padding: "10px",
+        }}
+      >
+        <h2>Blogs</h2>
+        <BlogList onSelectBlog={setSelectedBlogId} />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
+
+      {/* RIGHT SIDE - BLOG DETAILS */}
+      <div
+        style={{
+          width: "70%",
+          overflowY: "auto",
+          padding: "24px"
+        }}
+      >
+        <BlogDetails blogId={selectedBlogId} />
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+
+    </div>
+    </div>
+  );
 }
 
 export default App
