@@ -18,7 +18,7 @@ const BlogDetails = ({ blogId }) => {
 
   return (
     <div>
-      <h1>{blog.title}</h1>
+      <h2>{blog.title}</h2>
 
       <img
         src={blog.coverImage}

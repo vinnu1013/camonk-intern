@@ -16,7 +16,7 @@ function App() {
   const [selectedBlogId, setSelectedBlogId] = useState("1"); // default first blog
 
   return (
-    <div>
+    <div className='Navv'>
       <nav className="navbar navbar-expand-lg navbar-light bg-light">
   <a className="navbar-brand">CA Monk</a>
   <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,7 +39,7 @@ function App() {
 </nav>
 
 <div style={{margin:"40px", marginBottom:"80px",marginTop:"70px"}}>
-  <h2 >CA Monk Blog</h2>
+  <h1 >CA Monk Blog</h1>
   <p style={{padding:"20px"}}>Stay updated with the latest trends in finance, accounting, and career growth </p>
 </div>
 
